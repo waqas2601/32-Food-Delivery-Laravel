@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreReviewRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true; // enforced by OrderPolicy@review in the controller
+    }
+
+    public function rules(): array
+    {
+        return [
+            'rating' => ['required', 'integer', 'between:1,5'],
+            'comment' => ['nullable', 'string', 'max:1000'],
+        ];
+    }
+}
