@@ -33,7 +33,7 @@
                                                 <a href="{{ route('orders.show', $order) }}" class="font-bold text-stone-900 hover:text-brand-600">#{{ $order->number }}</a>
                                                 <p class="text-xs text-stone-500">{{ $order->placed_at->format('g:i A') }} · {{ $order->restaurant->name }}</p>
                                             </td>
-                                            <td class="hidden sm:table-cell">{{ $order->customer->name }}<p class="text-xs text-stone-500">{{ $order->items_count }} items</p></td>
+                                            <td class="hidden sm:table-cell">{{ $order->customer->name }}<p class="text-xs text-stone-500">{{ $order->items_count }} {{ Str::plural('item', $order->items_count) }}</p></td>
                                             <td class="font-semibold">{{ money($order->total) }}</td>
                                             <td><x-status-badge :status="$order->status" /></td>
                                             <td class="text-right">

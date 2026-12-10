@@ -24,7 +24,7 @@
                     <tbody>
                         @foreach ($orders as $o)
                             <tr>
-                                <td><a href="{{ route('orders.show', $o) }}" class="font-bold hover:text-brand-600">#{{ $o->number }}</a><p class="text-xs text-stone-500">{{ $o->items_count }} items</p></td>
+                                <td><a href="{{ route('orders.show', $o) }}" class="font-bold hover:text-brand-600">#{{ $o->number }}</a><p class="text-xs text-stone-500">{{ $o->items_count }} {{ Str::plural('item', $o->items_count) }}</p></td>
                                 <td class="hidden md:table-cell">{{ $o->customer->name }}</td>
                                 <td class="hidden sm:table-cell">{{ $o->restaurant->name }}</td>
                                 <td class="hidden text-stone-500 lg:table-cell">{{ $o->placed_at->format('M j, Y g:i A') }}</td>

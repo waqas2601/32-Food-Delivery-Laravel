@@ -18,7 +18,7 @@
                     <tbody>
                         @foreach ($orders as $order)
                             <tr>
-                                <td><a href="{{ route('orders.show', $order) }}" class="font-bold hover:text-brand-600">#{{ $order->number }}</a><p class="text-xs text-stone-500">{{ $order->restaurant->name }} · {{ $order->items_count }} items</p></td>
+                                <td><a href="{{ route('orders.show', $order) }}" class="font-bold hover:text-brand-600">#{{ $order->number }}</a><p class="text-xs text-stone-500">{{ $order->restaurant->name }} · {{ $order->items_count }} {{ Str::plural('item', $order->items_count) }}</p></td>
                                 <td class="hidden md:table-cell">{{ $order->customer->name }}</td>
                                 <td class="hidden text-stone-500 lg:table-cell">{{ $order->placed_at->format('M j, g:i A') }}</td>
                                 <td class="font-semibold">{{ money($order->total) }}</td>
